@@ -1,0 +1,65 @@
+# dotfiles
+
+My terminal, editor and desktop configuration, kept the same across a Windows PC, an Arch Linux laptop and a homelab VM.
+
+It's also a learning project: the installer is being rewritten in Python, and Neovim is replacing VS Code on the laptop. The plan, the decisions behind it and the build order are in **[docs/SPEC.md](docs/SPEC.md)**.
+
+## What's in it
+
+| Component | Windows | Linux | Notes |
+|---|:---:|:---:|---|
+| PowerShell profile | ✓ | | Aliases, PSReadLine, prompt, small helpers (`touch`, `mkcd`, `dot`) |
+| Bash | | ✓ | Loads the prompt |
+| Oh My Posh | ✓ | ✓ | Prompt theme |
+| WezTerm | ✓ | ✓ | Terminal; picks PowerShell or Bash by OS |
+| Neovim | ✓ | ✓ | lazy.nvim, Telescope, Treesitter, Tokyo Night |
+| Hyprland, hyprlock, hyprpaper, Waybar | | ✓ | Laptop desktop |
+| git | | | Config in the repo, not installed yet (#66) |
+
+## Install
+
+Clone to `~/.dotfiles`. Some paths currently assume that location.
+
+### Windows (PowerShell 7)
+
+```powershell
+git clone https://github.com/SamParris/dotfiles.git $HOME\.dotfiles
+cd $HOME\.dotfiles
+.\bootstrap\Install.ps1 -Backup -Verbose
+```
+
+This installs the PowerShell profile loader, the WezTerm config and the Terminal-Icons module. Run a single part with `-PSProfile`, `-WezTerm` or `-Modules`.
+
+- Creating symbolic links needs **Developer Mode** turned on (Settings → System → For developers) or an elevated prompt.
+- Neovim's config isn't linked by the installer yet. Link `%LOCALAPPDATA%\nvim` to `components\nvim` by hand.
+
+### Linux
+
+```bash
+git clone https://github.com/SamParris/dotfiles.git ~/.dotfiles
+cd ~/.dotfiles
+./bootstrap/install.sh
+```
+
+This runs every `components/*/setup.sh`: it links each config into `~/.config` (backing up anything already there), adds the Bash loader to `~/.bashrc`, and installs Oh My Posh if it's missing. It includes the Hyprland and Waybar configs, so it's meant for the laptop for now.
+
+Both installers are being replaced by a single Python installer (#71).
+
+## Everyday use
+
+- **After editing the PowerShell profile:** run `. $PROFILE` to load the changes into the current session, or open a new WezTerm tab (`Ctrl+Shift+T`) for a clean start.
+- **After editing WezTerm's config:** `Ctrl+Shift+R` reloads it.
+- **Open the repo in VS Code** from PowerShell: `dot`.
+
+## Layout
+
+```text
+bootstrap/     Install scripts (Windows and Linux) and shared helpers
+components/    One folder per app, each with its config and, on Linux, a setup.sh
+docs/          The spec
+.github/       Issue templates
+```
+
+## Contributing
+
+It's a personal repo, but the work is tracked in the open: see the [issues](https://github.com/SamParris/dotfiles/issues) and [milestones](https://github.com/SamParris/dotfiles/milestones). Changes go through pull requests; `main` is protected.
