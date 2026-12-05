@@ -51,7 +51,7 @@ Every change: **issue → branch → change → commit → push → pull request
 - **Theme: Tokyo Night Storm everywhere**: WezTerm, Neovim, VS Code, Oh My Posh, Waybar, Hyprland, hyprlock. The palette is defined once in the repo, and apps without a built-in Storm theme get their colours from it.
 - **Keybindings:** each app's keys are the same on every machine. Shared keys across apps (a common leader key, `h/j/k/l` between Neovim, WezTerm and Hyprland) come later, once Neovim is familiar.
 - **VS Code:** managed by the repo (settings, keybindings, extensions list). Built-in Settings Sync is turned off for those.
-- **PowerShell:** the profile holds aliases, PSReadLine settings, the prompt and general helpers (`mkcd`, `touch`, `dot`). Work tooling lives in its own private repo, and the profile loads it only if it's installed.
+- **PowerShell:** the profile holds aliases, PSReadLine settings, the prompt and general helpers (`mkcd`, `touch`, `dot`).
 - **Installer: Python, run by [`uv`](https://docs.astral.sh/uv/).** `install.ps1` and `install.sh` become small wrappers that make sure `uv` is there and hand over. A manifest says which components each machine gets.
 - **Tool installs:** user-level only (`~/.local/bin`), no sudo. Versions pinned in the repo, downloads checked against a checksum, no `curl | bash`, and easy to remove. Anything system-level is installed by hand and only checked for by the installer.
 - **SSH config:** the public `~/.ssh/config` holds safe defaults only (1Password agent, agent forwarding off, keep-alives) and ends with `Include ~/.ssh/config.d/*`. Host entries stay private and never enter the repo.
@@ -63,7 +63,6 @@ Every change: **issue → branch → change → commit → push → pull request
 - A dedicated development VM.
 - WSL2 on the PC.
 - Moving day-to-day editing from VS Code to Neovim.
-- Work machines.
 - Shared keybindings across apps.
 
 ## Build order
