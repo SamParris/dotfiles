@@ -3,7 +3,7 @@ function New-File {
 .SYNOPSIS
     Creates a new file.
 .DESCRIPTION
-    Creates a new file at the specified path. If the file already exists, it is left unchanged.
+    Creates a new file at the specified path. If the file already exists, its contents are left unchanged and its last modified time is updated.
 .PARAMETER Path
     The path of the file to create.
 .EXAMPLE
@@ -24,7 +24,12 @@ function New-File {
         [string] $Path
     )
 
-    New-Item -Path $Path -ItemType File -Force
+    if (Test-Path -Path $Path) {
+        (Get-Item -Path $Path).LastWriteTime = Get-Date
+    }
+    else {
+        New-Item -Path $Path -ItemType File -Force | Out-Null
+    }
 }
 
 function New-Directory {
