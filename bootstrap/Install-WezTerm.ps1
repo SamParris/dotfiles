@@ -17,7 +17,7 @@ param(
     [switch] $Backup
 )
 
-. "$PSScriptRoot\Helpers\Backup.ps1"
+. (Join-Path -Path (Join-Path -Path $PSScriptRoot -ChildPath 'helpers') -ChildPath 'Backup.ps1')
 
 $RepoRoot = Split-Path -Parent $PSScriptRoot
 
