@@ -13,7 +13,7 @@ opt.smartcase = true
 opt.incsearch = true
 
 opt.termguicolors = true
-opt.cursorline = ture
+opt.cursorline = true
 opt.signcolumn = "yes"
 opt.wrap = false
 opt.scrolloff = 8
