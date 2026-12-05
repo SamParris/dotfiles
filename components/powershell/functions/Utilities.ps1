@@ -13,21 +13,6 @@ function Open-Dotfiles {
     code "$Home\.dotfiles"
 }
 
-function Update-Profile {
-<#
-.SYNOPSIS
-    Reloads my current PowerShell profile.
-.DESCRIPTION
-    Reloads my current PowerShell profile into the running session.
-#>
-    [CmdletBinding()]
-    [Alias("reload")]
-    Param(
-    )
-
-    . $PROFILE
-}
-
 function Open-WezTermConfig {
 <#
 .SYNOPSIS
