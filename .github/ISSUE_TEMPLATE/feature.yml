@@ -1,0 +1,38 @@
+name: Feature or improvement
+description: Something new, or a change to how something works
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: why
+    attributes:
+      label: Why?
+      description: What problem does this solve, or what does it improve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-to-do
+    attributes:
+      label: What to do
+      description: Rough steps or approach. It doesn't need to be complete.
+    validations:
+      required: true
+
+  - type: textarea
+    id: done-when
+    attributes:
+      label: Done when
+      description: How will we know it's finished?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: machines
+    attributes:
+      label: Which machines?
+      multiple: true
+      options:
+        - Windows PC
+        - Arch laptop
+        - ATL-01
+        - All

@@ -1,0 +1,38 @@
+name: Bug report
+description: Something is broken or behaving incorrectly
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What went wrong, and how did you notice?
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: machine
+    attributes:
+      label: Which machine?
+      multiple: true
+      options:
+        - Windows PC
+        - Arch laptop
+        - ATL-01
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: errors
+    attributes:
+      label: Error messages or output
+      description: Paste any errors. This box is formatted as code automatically.
+      render: shell
