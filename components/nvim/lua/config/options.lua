@@ -30,3 +30,4 @@ opt.clipboard = "unnamedplus"
 
 opt.timeoutlen = 500
 opt.updatetime = 250
+opt.fileformats = "unix,dos"
