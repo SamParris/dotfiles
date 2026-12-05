@@ -34,7 +34,7 @@ return {
                 "yaml",
             },
             callback = function()
-                vim.treesitter.start()
+                pcall(vim.treesitter.start)
             end,
         })
     end,
