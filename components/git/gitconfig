@@ -1,8 +1,19 @@
+[user]
+    name = Sam Parris
+    email = 57626214+SamParris@users.noreply.github.com
+    signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICm5mHlwfX5QbzKSq79dtgl9StHwQfeVe/rZzRgWzxVq
+
+[gpg]
+    format = ssh
+
+[commit]
+    gpgsign = true
+
+[tag]
+    gpgsign = true
+
 [init]
     defaultBranch = main
-
-[core]
-    editor = code --wait
 
 [pull]
     rebase = false
