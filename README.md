@@ -51,6 +51,22 @@ Both installers are being replaced by a single Python installer (#71).
 - **After editing WezTerm's config:** `Ctrl+Shift+R` reloads it.
 - **Open the repo in VS Code** from PowerShell: `dot`.
 
+- **WezTerm panes and tabs:** press `Ctrl+a`, then:
+
+  | Key | Action |
+  |---|---|
+  | `\` / `-` | split side by side / top and bottom |
+  | `h` `j` `k` `l` | move to the pane left / down / up / right |
+  | arrow keys | resize the current pane |
+  | `z` | zoom the current pane (again to restore) |
+  | `x` | close the current pane (asks if something's running) |
+  | `c` | new tab |
+  | `n` / `p` | next / previous tab |
+  | `1`–`9` | go to tab N |
+  | `Ctrl+a` | send a real `Ctrl+a` |
+
+  New panes and tabs open in the current folder (Oh My Posh reports it to WezTerm).
+
 ## Layout
 
 ```text
