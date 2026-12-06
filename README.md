@@ -14,7 +14,8 @@ It's also a learning project: the installer is being rewritten in Python, and Ne
 | WezTerm | ✓ | ✓ | Terminal; picks PowerShell or Bash by OS |
 | Neovim | ✓ | ✓ | lazy.nvim, Telescope, Treesitter, Tokyo Night |
 | Hyprland, hyprlock, hyprpaper, Waybar | | ✓ | Laptop desktop |
-| git | | | Config in the repo, not installed yet (#66) |
+| git | ✓ | ✓ | Shared identity and SSH commit signing; each machine's `~/.gitconfig` includes the repo file |
+| SSH | ✓ | ✓ | Safe defaults for every host; host entries stay private in `~/.ssh/config.d/` |
 
 ## Install
 
