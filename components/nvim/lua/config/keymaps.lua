@@ -62,3 +62,17 @@ map("n", "<C-Down>", "<cmd>resize -5<cr>", {
 map("n", "<leader>=", "<C-w>=", {
     desc = "Make splits equal"
 })
+
+-- Code (language server)
+map("n", "gd", vim.lsp.buf.definition, {
+    desc = "Go to definition"
+})
+map("n", "<leader>cr", vim.lsp.buf.rename, {
+    desc = "Rename"
+})
+map("n", "<leader>ca", vim.lsp.buf.code_action, {
+    desc = "Code action"
+})
+map("n", "<leader>cd", "<cmd>Telescope diagnostics bufnr=0<cr>", {
+    desc = "Diagnostics in this file"
+})
