@@ -4,6 +4,7 @@ return {
     opts = {
         spec = {
             { "<leader>f", group = "Find" },
+            { "<leader>c", group = "Code" },
         },
     },
 }
