@@ -27,7 +27,7 @@ return {
         dashboard.section.footer.opts.hl = "Type"
 
         dashboard.config.layout[1].val = function ()
-            return math.max(2, math.floor((vim.fn.winheight(0) - 21) / 2))            
+            return math.max(2, math.floor((vim.fn.winheight(0) - 21) / 2))
         end
 
         require("alpha").setup(dashboard.config)
