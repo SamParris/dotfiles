@@ -45,3 +45,20 @@ map("n", "<leader>-", "<cmd>split<cr>", {
 map("n", "<leader>x", "<cmd>close<cr>", {
     desc = "Close split"
 })
+
+-- Pane Resize
+map("n", "<C-Left>", "<cmd>vertical resize -5<cr>", {
+    desc = "Make split narrower"
+})
+map("n", "<C-Right>", "<cmd>vertical resize +5<cr>", {
+    desc = "Make split wider"
+})
+map("n", "<C-Up>", "<cmd>resize +5<cr>", {
+    desc = "Make split taller"
+})
+map("n", "<C-Down>", "<cmd>resize -5<cr>", {
+    desc = "Make split shorter"
+})
+map("n", "<leader>=", "<C-w>=", {
+    desc = "Make splits equal"
+})
