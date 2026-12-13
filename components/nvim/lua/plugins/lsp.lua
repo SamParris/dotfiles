@@ -15,6 +15,7 @@ return {
                 basedpyright = {
                     analysis = {
                         typeCheckingMode = "standard",
+                        autoImportCompletions = false, -- add imports deliberately with Space ca
                     },
                 },
             },
