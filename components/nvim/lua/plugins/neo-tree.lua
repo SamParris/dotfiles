@@ -8,7 +8,11 @@ return {
     },
     lazy = false,
     keys = {
-        { "<leader>e", "<cmd>Neotree toggle<cr>", desc = "File Explorer" },
+        { "<leader>e", "<cmd>Neotree toggle float<cr>", desc = "File explorer (float)" },
+        { "<leader>E", "<cmd>Neotree toggle left<cr>", desc = "File explorer (sidebar)" },
+        { "<leader>o", "<cmd>Neotree toggle document_symbols right<cr>", desc = "Outline" },
     },
-    opts = {},
+    opts = {
+        sources = { "filesystem", "buffers", "git_status", "document_symbols" },
+    },
 }

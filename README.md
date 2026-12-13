@@ -69,6 +69,7 @@ Both installers are being replaced by a single Python installer (#71).
   New panes and tabs open in the current folder (Oh My Posh reports it to WezTerm).
 
 - **Neovim:** press `Space` and wait to see your keys. Splits use the same keys as WezTerm, with `Space` first: `Space \` / `Space -` to split, `Ctrl+h/j/k/l` to move, hold `Ctrl+arrows` to resize, `Space =` to even them out, `Space x` to close.
+- **Files and outline:** `Space e` opens the file explorer as a float, `Space E` as a sidebar, and `Space o` shows an outline of the current file (functions, classes) from the language server.
 - **Neovim plugins:** in the `:Lazy` window, only press `q`. `U` updates every plugin at once; updates are a deliberate change of their own. To update one plugin on purpose, run `:Lazy update <name>` and commit `lazy-lock.json`.
 - **Saving formats the file:** ruff for Python (imports sorted, then formatted), and trailing spaces removed everywhere else. `:ConformInfo` shows what will run.
 - **Text search** (`Space fg`, and `t` on the start screen) needs [ripgrep](https://github.com/BurntSushi/ripgrep). On Windows: `winget install --id BurntSushi.ripgrep.MSVC --exact`.
