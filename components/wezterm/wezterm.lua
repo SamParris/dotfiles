@@ -23,8 +23,21 @@ config.window_decorations = "TITLE|RESIZE"
 config.hide_tab_bar_if_only_one_tab = false
 config.use_fancy_tab_bar = true
 config.enable_scroll_bar = false
-config.initial_rows = 30
-config.initial_cols = 125
+-- Size in characters, not pixels: it follows the font size
+config.initial_rows = 55
+config.initial_cols = 240
+
+-- Open the first window in the middle of the screen
+wezterm.on("gui-startup", function(cmd)
+    local _, _, window = wezterm.mux.spawn_window(cmd or {})
+    local gui = window:gui_window()
+    local screen = wezterm.gui.screens().active
+    local size = gui:get_dimensions()
+    gui:set_position(
+        math.floor(screen.x + (screen.width - size.pixel_width) / 2),
+        math.floor(screen.y + (screen.height - size.pixel_height) / 2)
+    )
+end)
 
 config.window_padding = {
     left = 10,
@@ -137,7 +150,7 @@ config.keys = {
     {
         key = "x",
         mods = "LEADER",
-        action = act.CloseCurrentPane({ confirm = true }), 
+        action = act.CloseCurrentPane({ confirm = true }),
     },
     {
         key = "c",
@@ -147,17 +160,17 @@ config.keys = {
     {
         key = "n",
         mods = "LEADER",
-        action = act.ActivateTabRelative(1), 
+        action = act.ActivateTabRelative(1),
     },
     {
         key = "p",
         mods = "LEADER",
-        action = act.ActivateTabRelative(-1), 
+        action = act.ActivateTabRelative(-1),
     },
     {
         key = "a",
         mods = "LEADER",
-        action = act.SendKey({ key = "a", mods = "CTRL" }), 
+        action = act.SendKey({ key = "a", mods = "CTRL" }),
     },
 }
 
