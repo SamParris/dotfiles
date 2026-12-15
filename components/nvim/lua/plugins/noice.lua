@@ -6,6 +6,25 @@ return {
         { "rcarriga/nvim-notify", opts = { render = "wrapped-compact", timeout = 3000 } },
     },
     opts = {
+        routes = {
+            -- Neovim 0.11 gives the :w message its own kind, which noice has no rule for
+            { view = "notify", filter = { event = "msg_show", kind = "bufwrite" } },
+            { view = "mini", filter = { event = "msg_show", kind = "undo" } },
+        },
+        commands = {
+            history = {
+                -- Noice's default history list, plus the :w message (bufwrite)
+                filter = {
+                    any = {
+                        { event = "notify" },
+                        { error = true },
+                        { warning = true },
+                        { event = "msg_show", kind = { "", "bufwrite" } },
+                        { event = "lsp", kind = "message" },
+                    },
+                },
+            },
+        },
         lsp = {
             -- Draw language-server docs (K, completion docs) with Treesitter
             override = {
