@@ -72,6 +72,7 @@ Both installers are being replaced by a single Python installer (#71).
 - **Files and outline:** `Space e` opens the file explorer as a float, `Space E` as a sidebar, and `Space o` shows an outline of the current file (functions, classes) from the language server.
 - **Python imports:** accepting a completion never adds an import. When a name isn't imported, `Space ca` offers the import so you choose it.
 - **Command line and messages:** `:` and `/` open a floating box with suggestions underneath; messages show as notifications in the corner and fade after 3 seconds.
+- **Brackets and quotes close themselves:** typing `(`, `[`, `{`, `"` or `'` adds the closing one with the cursor in between; typing the closing one steps over it, and Backspace in an empty pair removes both.
 - **Neovim plugins:** in the `:Lazy` window, only press `q`. `U` updates every plugin at once; updates are a deliberate change of their own. To update one plugin on purpose, run `:Lazy update <name>` and commit `lazy-lock.json`.
 - **Saving formats the file:** ruff for Python (imports sorted, then formatted), and trailing spaces removed everywhere else. `:ConformInfo` shows what will run.
 - **Text search** (`Space fg`, and `t` on the start screen) needs [ripgrep](https://github.com/BurntSushi/ripgrep). On Windows: `winget install --id BurntSushi.ripgrep.MSVC --exact`.
