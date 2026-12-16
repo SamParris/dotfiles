@@ -68,6 +68,7 @@ Both installers are being replaced by a single Python installer (#71).
 
   New panes and tabs open in the current folder (Oh My Posh reports it to WezTerm).
 
+- **ATLAS workspace (ATL-01):** `ws` opens the `atlas` tmux session, building it first if it isn't running: Neovim on the left, a `run` shell (venv active) top right and a `logs` shell bottom right. `Ctrl+h/j/k/l` moves between them, `Ctrl+b z` zooms a pane, and `Ctrl+b d` leaves it all running. Set up once with `ln -s ~/.dotfiles/components/tmux/workspace.sh ~/.local/bin/ws`.
 - **Neovim:** press `Space` and wait to see your keys. Splits use the same keys as WezTerm, with `Space` first: `Space \` / `Space -` to split, `Ctrl+h/j/k/l` to move (on ATL-01 they carry on into tmux panes and back), hold `Ctrl+arrows` to resize, `Space =` to even them out, `Space x` to close. Inside tmux, clear the screen with `Ctrl+b` then `Ctrl+l`.
 - **Files and outline:** `Space e` opens the file explorer as a float, `Space E` as a sidebar, and `Space o` shows an outline of the current file (functions, classes) from the language server.
 - **Python imports:** accepting a completion never adds an import. When a name isn't imported, `Space ca` offers the import so you choose it.
