@@ -68,7 +68,7 @@ Both installers are being replaced by a single Python installer (#71).
 
   New panes and tabs open in the current folder (Oh My Posh reports it to WezTerm).
 
-- **Neovim:** press `Space` and wait to see your keys. Splits use the same keys as WezTerm, with `Space` first: `Space \` / `Space -` to split, `Ctrl+h/j/k/l` to move, hold `Ctrl+arrows` to resize, `Space =` to even them out, `Space x` to close.
+- **Neovim:** press `Space` and wait to see your keys. Splits use the same keys as WezTerm, with `Space` first: `Space \` / `Space -` to split, `Ctrl+h/j/k/l` to move (on ATL-01 they carry on into tmux panes and back), hold `Ctrl+arrows` to resize, `Space =` to even them out, `Space x` to close. Inside tmux, clear the screen with `Ctrl+b` then `Ctrl+l`.
 - **Files and outline:** `Space e` opens the file explorer as a float, `Space E` as a sidebar, and `Space o` shows an outline of the current file (functions, classes) from the language server.
 - **Python imports:** accepting a completion never adds an import. When a name isn't imported, `Space ca` offers the import so you choose it.
 - **Command line and messages:** `:` and `/` open a floating box with suggestions underneath; messages show as notifications in the corner and fade after 3 seconds.

@@ -21,20 +21,6 @@ map("n", "<leader>fh", "<cmd>Telescope help_tags<cr>", {
     desc = "Find help"
 })
 
--- Movement Keys
-map("n", "<C-h>", "<C-w>h", {
-    desc = "Move to left split"
-})
-map("n", "<C-j>", "<C-w>j", {
-    desc = "Move to split below"
-})
-map("n", "<C-k>", "<C-w>k", {
-    desc = "Move to split above"
-})
-map("n", "<C-l>", "<C-w>l", {
-    desc = "Move to right split"
-})
-
 -- Split Keys
 map("n", "<leader>\\", "<cmd>vsplit<cr>", {
     desc = "Split side by side"
