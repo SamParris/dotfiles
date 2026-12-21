@@ -14,8 +14,8 @@ project="$HOME/projects/nexus-atlas"
 
 # Build the workspace only if the session isn't already running
 if ! tmux has-session -t "$session" 2>/dev/null; then
-    # Pane 1, left: Neovim (started below)
-    tmux new-session -d -s "$session" -n code -c "$project"
+    # Pane 1, left: Neovim (started below), built at the window's real size (#146)
+    tmux new-session -d -s "$session" -n code -c "$project" -x "$(tput cols)" -y "$(tput lines)"
     # Pane 2, right: run, 40% of the width
     tmux split-window -h -l 40% -t "$session:code.1" -c "$project"
     # Pane 3, under run: logs
