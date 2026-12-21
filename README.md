@@ -77,6 +77,7 @@ Both installers are being replaced by a single Python installer (#71).
 - **Neovim plugins:** in the `:Lazy` window, only press `q`. `U` updates every plugin at once; updates are a deliberate change of their own. To update one plugin on purpose, run `:Lazy update <name>` and commit `lazy-lock.json`.
 - **Saving formats the file:** ruff for Python (imports sorted, then formatted), and trailing spaces removed everywhere else. `:ConformInfo` shows what will run.
 - **Text search** (`Space fg`, and `t` on the start screen) needs [ripgrep](https://github.com/BurntSushi/ripgrep). On Windows: `winget install --id BurntSushi.ripgrep.MSVC --exact`.
+- **SQL and databases:** `Space db` opens the database panel (add a connection there, for example `sqlite:` followed by the path to a practice database), `Space dr` runs the query in a `.sql` file (or just the selected lines) and `Space ds` saves it for later. Saving a file never runs it. Needs the `sqlite3` program; on Ubuntu: `sudo apt install sqlite3`. Connections and saved queries stay on each machine, never in this repo.
 - **Git signs in the prompt** (Octicons, after the branch name; each shows a count and only appears when there's something to count):
 
   | Icon | Means |
